@@ -30,6 +30,7 @@ target/
 *.iml
 *.ipr
 
+
 # Build
 *.log
 out/
@@ -58,3 +59,4 @@ node_modules/
 
 ### VS Code ###
 .vscode/
+application-local.properties
