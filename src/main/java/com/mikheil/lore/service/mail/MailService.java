@@ -19,7 +19,7 @@ public class MailService {
         message.setFrom(fromMail);
         message.setTo(toMail);
         message.setSubject("Password Reset");
-        message.setText("Your Code for resetting password is: " + otp + "/n Use this code to proceed with preset." );
+        message.setText("Your Code for resetting password is: " + otp + " Use this code to proceed with preset." );
         javaMailSender.send(message);
     }
 

@@ -59,4 +59,4 @@ node_modules/
 
 ### VS Code ###
 .vscode/
-application-local.properties
+application.properties

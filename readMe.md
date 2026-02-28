@@ -54,11 +54,13 @@ Captures semantic relationships between tags for recommendations.
 
 ### Verification DTOs
 
-| DTO | Purpose | Key Fields |
-|-----|---------|-----------|
-| **VerifyEmailDto** | Email verification | email, code (both required) |
-| **VerificationRequestDto** | OTP verification | email, verificationCode (both required) |
-| **VerificationResponseDto** | Verification result | email, message, verifiedAt |
+| DTO                         | Purpose                           | Key Fields                           |
+|-----------------------------|-----------------------------------|--------------------------------------|
+| **VerifyEmailDto**          | Email verification                | email, code (both required)          |
+| **VerificationRequestDto**  | OTP verification                  | email, verificationCode (both required) |
+| **VerificationResponseDto** | Verification result               | email, message, verifiedAt           |
+| **PasswordResetRequestDto** | passwordResetOTP verification     | newPassword, verificationCode, email |
+| **PasswordResetResponseDto** | passwordReset Verification result | email, message, verifiedAt           |
 
 **Validation Rules:**
 - Email fields must match valid email format (@Email)

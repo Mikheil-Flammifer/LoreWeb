@@ -29,7 +29,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
             "/api/profile/register",
             "/api/profile/verify-account",
             "/api/profile/verify-otp",
-            "/api/profile/send-reset-otp",
+            "/api/profile/reset-otp",
             "/api/profile/reset-password",
             "/api/profile/logout"
     );

@@ -5,8 +5,10 @@ import com.mikheil.lore.dto.profile.ProfileRequestDto;
 import com.mikheil.lore.dto.profile.ProfileResponseDto;
 import com.mikheil.lore.dto.profile.accountVerification.VerificationRequestDto;
 import com.mikheil.lore.dto.profile.accountVerification.VerificationResponseDto;
+import com.mikheil.lore.dto.profile.passwordReset.PasswordResetRequestDto;
 import com.mikheil.lore.service.mail.MailService;
 import com.mikheil.lore.service.profile.ProfileService;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -46,33 +48,32 @@ public class ProfileController {
          return response;
     }
 
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletResponse response){
+        return profileService.logout(response);
+    }
+
+    @PostMapping("/reset-otp")
+    public ResponseEntity<?> sendResetOtp(@RequestParam String mail){
+        return profileService.sendResetOtp(mail);
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@Valid @RequestBody PasswordResetRequestDto request){
+        return profileService.resetPassword(request.getEmail(), request.getOtp(), request.getNewPassword());
+    }
+
     @PostMapping("/verify-account")
     @ResponseStatus(HttpStatus.OK)
-    public VerificationResponseDto verifyAccount(
-            @Valid @RequestBody VerificationRequestDto request){
-        profileService.generateVerificationOtp(request.getEmail());
-        return new VerificationResponseDto(
-                request.getEmail(),
-                "Email verified successfully"
-        );
+    public ResponseEntity<?> verifyAccount(@Valid @RequestBody VerificationRequestDto request){
+        return profileService.generateVerificationOtp(request.getEmail());
     }
 
     @PostMapping("/verify-otp")
     @ResponseStatus(HttpStatus.OK)
-    public VerificationResponseDto verifyOtp(
-            @Valid @RequestBody VerificationRequestDto request) {
+    public ResponseEntity<?> verifyOtp(@Valid @RequestBody VerificationRequestDto request) {
         return profileService.verifyOtp(request.getEmail(), request.getVerificationCode());
     }
-
-    @PostMapping("/reset-otp")
-    public void sendResetOtp(@RequestParam String mail){
-        try{
-            profileService.sendResetOtp(mail);
-        } catch (Exception ex){
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
-        }
-    }
-
 
     @GetMapping("/test")
     public String test(){

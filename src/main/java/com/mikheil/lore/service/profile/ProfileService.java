@@ -4,6 +4,7 @@ package com.mikheil.lore.service.profile;
 import com.mikheil.lore.dto.profile.ProfileRequestDto;
 import com.mikheil.lore.dto.profile.ProfileResponseDto;
 import com.mikheil.lore.dto.profile.accountVerification.VerificationResponseDto;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
 
 public interface ProfileService {
@@ -13,11 +14,13 @@ public interface ProfileService {
 
     ResponseEntity<?> login(ProfileRequestDto request);
 
-    void sendResetOtp(String email);
+    ResponseEntity<?> logout(HttpServletResponse response);
 
-    void resetPassword(String email, String otp, String newPassword);
+    ResponseEntity<?> sendResetOtp(String email);
 
-    VerificationResponseDto generateVerificationOtp(String email);
+    ResponseEntity<?> resetPassword(String email, String otp, String newPassword);
 
-    VerificationResponseDto verifyOtp(String email, String userSubmittedOtp);
+    ResponseEntity<?> generateVerificationOtp(String email);
+
+    ResponseEntity<?> verifyOtp(String email, String userSubmittedOtp);
 }

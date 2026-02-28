@@ -44,8 +44,14 @@ public class SecurityConfig {
         http.cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable()) // disable CSRF for testing
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/profile/login", "/api/profile/register", "/api/profile/verify-account",
-                                "/api/profile/verify-otp", "/api/profile/reset-password", "/api/profile/logout")
+                        .requestMatchers(
+                                "/api/profile/login",
+                                "/api/profile/register",
+                                "/api/profile/verify-account",
+                                "/api/profile/verify-otp",
+                                "/api/profile/reset-otp",
+                                "/api/profile/reset-password",
+                                "/api/profile/logout")
                         .permitAll().anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .logout(AbstractHttpConfigurer::disable)
